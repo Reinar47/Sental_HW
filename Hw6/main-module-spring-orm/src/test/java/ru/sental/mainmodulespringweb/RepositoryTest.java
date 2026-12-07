@@ -1,6 +1,5 @@
-package ru.sental.mainmodulespringorm;
+package ru.sental.mainmodulespringweb;
 
-import jdk.jfr.Name;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -17,7 +16,7 @@ import ru.sental.mainmodulespringorm.model.entity.UserAccount;
 import ru.sental.mainmodulespringorm.repository.impl.ArmorRepositoryImpl;
 import ru.sental.mainmodulespringorm.repository.impl.GameCharacterRepositoryImpl;
 import ru.sental.mainmodulespringorm.repository.impl.UserAccountRepositoryImpl;
-import ru.sental.mainmodulespringorm.testEntityes.EntityGeneratorTest;
+import ru.sental.mainmodulespringweb.testEntityes.EntityGeneratorTest;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
