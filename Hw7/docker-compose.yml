@@ -1,0 +1,37 @@
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: senla-postgres
+    environment:
+      POSTGRES_DB: senla_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PSQL_PASSWORD:-Caruman4747}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  tomcat:
+    build:
+      context: ./main-module-spring-web
+      dockerfile: Dockerfile
+    container_name: senla-tomcat
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PSQL_DATASOURCE_URL: jdbc:postgresql://postgres:5432/senla_db
+      PSQL_DATASOURCE_USERNAME: postgres
+      PSQL_DATASOURCE_PASSWORD: Caruman4747
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

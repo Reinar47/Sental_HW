@@ -1,0 +1,2 @@
+rootProject.name = 'Hw7'
+include 'main-module-spring-web'
