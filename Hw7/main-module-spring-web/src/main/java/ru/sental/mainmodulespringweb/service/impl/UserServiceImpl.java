@@ -34,8 +34,6 @@ public class UserServiceImpl implements UserService {
     private final TypeEntityCheck typeEntityCheck;
     private final GameCharacterMapper gameCharacterMapper;
     private final MonsterMapper monsterMapper;
-    private final GameCharacterRepository gameCharacterRepository;
-    private final MonsterRepository monsterRepository;
 
 
     @Override
