@@ -207,10 +207,10 @@ class UserAccountControllerIT {
                 .andExpect(status().isUnauthorized());
     }
 
-
     @Test
     @Order(8)
-    @DisplayName("PLAYER не может удалить Armor → 403")
+    @DisplayName("Тест: PLAYER не может удалить Armor -> 403")
+    @Description("Пытаемся отправить запрос на удаление Armor, проверяем правильность ответа")
     void playerDeleteArmor_returns403() throws Exception {
         mockMvc().perform(delete("/api/armors/delete/1")
                         .header("Authorization", "Bearer " + playerJwt))
@@ -219,7 +219,8 @@ class UserAccountControllerIT {
 
     @Test
     @Order(9)
-    @DisplayName("GAME_MASTER не может удалить GameCharacter → 403")
+    @DisplayName("Тест: GAME_MASTER не может удалить GameCharacter -> 403")
+    @Description("Пытаемся отправить запрос на удаление GameCharacter, проверяем правильность ответа")
     void gameMasterDeleteCharacter_returns403() throws Exception {
         mockMvc().perform(delete("/api/characters/delete/1")
                         .header("Authorization", "Bearer " + gameMasterJwt))
@@ -240,6 +241,4 @@ class UserAccountControllerIT {
                 .andExpect(jsonPath("$.message")
                         .value(String.format("User with id: %d deleted successfully", userIdPlayer)));
     }
-
-
 }
