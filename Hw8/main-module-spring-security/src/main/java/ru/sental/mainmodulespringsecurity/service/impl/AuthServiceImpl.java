@@ -9,16 +9,18 @@ import org.springframework.stereotype.Service;
 import ru.sental.mainmodulespringsecurity.config.security.JwtService;
 import ru.sental.mainmodulespringsecurity.model.dto.request.LoginRequest;
 import ru.sental.mainmodulespringsecurity.model.dto.response.LoginResponse;
+import ru.sental.mainmodulespringsecurity.service.AuthService;
+
 
 
 @Service
 @RequiredArgsConstructor
-public class AuthService {
+public class AuthServiceImpl implements AuthService {
 
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
 
-    public LoginResponse login(LoginRequest request) {
+    @Override public LoginResponse login(LoginRequest request) {
         try {
             Authentication auth = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));

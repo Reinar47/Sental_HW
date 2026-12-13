@@ -35,6 +35,7 @@ ext {
     jsonpathVersion = '2.9.0'
 
     springSecurityVersion = '6.3.4'
+//    springSecurityVersion = '5.8.16'
     jsonwebtokenVersion = '0.12.6'
 }
 
@@ -113,7 +114,7 @@ tasks.named('test') {
 }
 
 war {
-    archiveFileName = 'main-module-spring-web.war'
+    archiveFileName = 'main-module-spring-security.war'
 }
 tasks.register('deployToLocalTomcat', Copy) {
     dependsOn war

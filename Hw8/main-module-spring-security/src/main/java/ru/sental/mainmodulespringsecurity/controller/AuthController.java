@@ -6,7 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ru.sental.mainmodulespringsecurity.model.dto.request.LoginRequest;
 import ru.sental.mainmodulespringsecurity.model.dto.response.LoginResponse;
-import ru.sental.mainmodulespringsecurity.service.impl.AuthService;
+import ru.sental.mainmodulespringsecurity.service.impl.AuthServiceImpl;
 
 
 @RestController
@@ -14,7 +14,7 @@ import ru.sental.mainmodulespringsecurity.service.impl.AuthService;
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final AuthService authService;
+    private final AuthServiceImpl authService;
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
