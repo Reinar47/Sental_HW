@@ -30,6 +30,4 @@ public class ArmorResponse {
 
     private Boolean armorEquipped;
 
-    List<GameCharacter> gameCharacter;
-
 }

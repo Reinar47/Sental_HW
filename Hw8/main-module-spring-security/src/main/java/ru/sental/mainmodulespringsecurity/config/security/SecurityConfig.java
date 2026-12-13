@@ -18,6 +18,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import static org.springframework.security.web.util.matcher.AntPathRequestMatcher.antMatcher;
+
+
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -34,17 +37,17 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/api/users/create").permitAll()
-                        .requestMatchers("/api/auth/login").permitAll()
+                        .requestMatchers(antMatcher(HttpMethod.POST, "/api/users/create")).permitAll()
+                        .requestMatchers(antMatcher("/api/auth/login")).permitAll()
 
-                        .requestMatchers(HttpMethod.POST, "/api/characters/create").hasRole("PLAYER")
-                        .requestMatchers(HttpMethod.DELETE, "/api/characters/delete/**").hasRole("PLAYER")
+                        .requestMatchers(antMatcher(HttpMethod.POST, "/api/characters/create")).hasRole("PLAYER")
+                        .requestMatchers(antMatcher(HttpMethod.DELETE, "/api/characters/delete/**")).hasRole("PLAYER")
 
-                        .requestMatchers(HttpMethod.POST, "/api/armors/create").hasRole("GAME_MASTER")
-                        .requestMatchers(HttpMethod.PUT, "/api/armors/update/**").hasRole("GAME_MASTER")
-                        .requestMatchers(HttpMethod.DELETE, "/api/armors/delete/**").hasRole("GAME_MASTER")
+                        .requestMatchers(antMatcher(HttpMethod.POST, "/api/armors/create")).hasRole("GAME_MASTER")
+                        .requestMatchers(antMatcher(HttpMethod.PUT, "/api/armors/update/**")).hasRole("GAME_MASTER")
+                        .requestMatchers(antMatcher(HttpMethod.DELETE, "/api/armors/delete/**")).hasRole("GAME_MASTER")
 
-                        .requestMatchers(HttpMethod.PUT, "/api/characters/update/**").hasAnyRole("PLAYER", "GAME_MASTER")
+                        .requestMatchers(antMatcher(HttpMethod.PUT, "/api/characters/update/**")).hasAnyRole("PLAYER", "GAME_MASTER")
 
                         .anyRequest().authenticated()
                 )

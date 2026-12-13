@@ -12,7 +12,7 @@ FROM tomcat:10.1-jdk17
 
 RUN rm -rf /usr/local/tomcat/webapps/*
 
-COPY --from=build /app/build/libs/main-module-spring-web.war /usr/local/tomcat/webapps/ROOT.war
+COPY --from=build /app/build/libs/*.war /usr/local/tomcat/webapps/ROOT.war
 
 EXPOSE 8080
 
