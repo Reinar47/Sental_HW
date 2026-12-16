@@ -33,7 +33,6 @@ public class TransferServiceImpl implements TransferService {
         return transferDto;
     }
 
-
     private long generateRandomLong() {
         return ThreadLocalRandom.current().nextInt(1, 1001);
     }

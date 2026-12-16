@@ -69,4 +69,3 @@ logging:
       max-file-size: 10MB
       max-history: 30
       clean-history-on-start: false
-

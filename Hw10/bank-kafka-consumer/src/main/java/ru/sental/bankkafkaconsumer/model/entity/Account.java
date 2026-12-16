@@ -27,7 +27,6 @@ public class Account {
     @Column(name = "id")
     private Long Id;
 
-
     @Column(name = "balance")
     private BigDecimal balance;
 }

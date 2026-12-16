@@ -23,7 +23,6 @@ public class KafkaConfig {
     @Value("${spring.kafka.producer.retention-ms}")
     private String retentionMs;
 
-
     @Bean
     public NewTopic topic() {
         return TopicBuilder.name(createdTopic)

@@ -4,6 +4,5 @@ import ru.sental.bankkafkaproducer.model.dto.TransferDto;
 
 public interface TransferService {
 
-
     TransferDto newTransfer();
 }

@@ -17,6 +17,5 @@ public class TransferScheduler {
     public void processNewTransfer() {
 
         kafkaDtoProducer.bankTransfer(transferService.newTransfer());
-
     }
 }

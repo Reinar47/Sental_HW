@@ -38,5 +38,4 @@ public class bankKafkaListener {
         }
         ack.acknowledge();
     }
-
 }
