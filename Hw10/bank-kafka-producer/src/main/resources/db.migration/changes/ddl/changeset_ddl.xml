@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" logicalFilePath="path-independent"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+
+    <changeSet id="2025-10-27-1_create_table_create_table_account" author="I.Klushnikov" runAlways="true"
+               runOnChange="true">
+        <comment>Создание таблицы waiter_account</comment>
+        <sqlFile path="sql/init/2026-12-14-1_create_table_account.sql" relativeToChangelogFile="true"
+                 splitStatements="true"
+                 stripComments="true"/>
+        <rollback>
+            <sqlFile path="sql/rollback/2026-12-14-1_drop_table_account.sql" relativeToChangelogFile="true"
+                     splitStatements="true"
+                     stripComments="true"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="2025-10-27-1_create_table_create_table_transfer" author="I.Klushnikov" runAlways="true"
+               runOnChange="true">
+        <comment>Создание таблицы waiter_account</comment>
+        <sqlFile path="sql/init/2026-12-14-1_create_table_transfer.sql" relativeToChangelogFile="true"
+                 splitStatements="true"
+                 stripComments="true"/>
+        <rollback>
+            <sqlFile path="sql/rollback/2026-12-14-1_drop_table_transfer.sql" relativeToChangelogFile="true"
+                     splitStatements="true"
+                     stripComments="true"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
