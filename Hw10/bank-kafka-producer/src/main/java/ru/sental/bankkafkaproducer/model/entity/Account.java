@@ -15,11 +15,8 @@ import java.math.BigDecimal;
 
 @Setter
 @Getter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-@ToString
 @Entity
+@NoArgsConstructor
 @Table(name = "account")
 public class Account {
 

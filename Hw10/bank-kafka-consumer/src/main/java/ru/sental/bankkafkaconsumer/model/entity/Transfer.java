@@ -6,12 +6,9 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 import ru.sental.bankkafkaconsumer.model.constant.Status;
 
 import java.math.BigDecimal;
@@ -19,11 +16,8 @@ import java.util.UUID;
 
 @Setter
 @Getter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-@ToString
 @Entity
+@NoArgsConstructor
 @Table(name = "transfer")
 public class Transfer {
 

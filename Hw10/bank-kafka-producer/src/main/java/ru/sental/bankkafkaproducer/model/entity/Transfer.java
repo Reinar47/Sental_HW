@@ -19,11 +19,8 @@ import java.util.UUID;
 
 @Setter
 @Getter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-@ToString
 @Entity
+@NoArgsConstructor
 @Table(name = "transfer")
 public class Transfer {
 
