@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: bank-kafka-consumer
+
+  datasource:
+    url: ${PSQL_DATASOURCE_URL:jdbc:postgresql://localhost:5432/senla_db}
+    username: ${PSQL_DATASOURCE_USERNAME:postgres}
+    password: ${PSQL_DATASOURCE_PASSWORD:Caruman4747}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:19092,localhost:19093,localhost:19094}
+    producer:
+      bank-transfer-topic: bank-transfers
+    consumer:
+      group-id: bank-consumer-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      enable-auto-commit: false
+      max-poll-records: 500
+      properties:
+        isolation.level: read_committed
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: ru.sental.bankkafkaconsumer.model.dto.TransferDto
+        spring.json.use.type.headers: false
+        partition.assignment.strategy: org.apache.kafka.clients.consumer.RoundRobinAssignor
+    listener:
+      type: batch
+      ack-mode: manual_immediate
+      poll-timeout: 5000
+
+logging:
+  level:
+    root: info
+    ru.errorfreetext.service: DEBUG
+    ru.errorfreetext.repository: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/application.log
+    path: ./logs
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+      clean-history-on-start: false

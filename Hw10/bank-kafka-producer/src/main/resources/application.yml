@@ -1,0 +1,72 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: bank-kafka-producer
+  kafka:
+    bootstrap-servers:
+      - http://${KAFKA_BOOTSTRAP_SERVERS:localhost:19092,localhost:19093,localhost:19094}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      transaction-id-prefix: kafka-tx-
+      bank-producer-topic: bank-transfers
+      partition-count: 3
+      replica-count: 3
+      properties:
+        enable.idempotence: true
+        acks: all
+        transaction.timeout.ms: 30000
+        spring.json.trusted.packages: "*"
+      retention-ms: "300000"
+
+  jackson:
+    time-zone: Europe/Moscow
+    serialization:
+      write-dates-as-timestamps: false
+
+  datasource:
+    url: ${PSQL_DATASOURCE_URL:jdbc:postgresql://localhost:5432/senla_db}
+    username: ${PSQL_DATASOURCE_USERNAME:postgres}
+    password: ${PSQL_DATASOURCE_PASSWORD:Caruman4747}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db.migration/db.changelog-master.xml
+    database-change-log-lock-table: DATABASECHANGELOGLOCK
+    database-change-log-table: DATABASECHANGELOG
+    liquibase-schema: public
+
+scheduler:
+  fixed-delay-ms: 200
+
+logging:
+  level:
+    root: info
+    ru.errorfreetext.service: DEBUG
+    ru.errorfreetext.repository: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/application.log
+    path: ./logs
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+      clean-history-on-start: false
+
