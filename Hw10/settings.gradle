@@ -1,0 +1,3 @@
+rootProject.name = 'Hw10'
+include 'bank-kafka-producer'
+include 'bank-kafka-consumer'
